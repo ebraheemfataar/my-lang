@@ -1,0 +1,40 @@
+// FizzBuzz, closures, and recursion in one file.
+
+fun fizzbuzz(n) {
+  var i = 1;
+  while (i <= n) {
+    if (i % 3 == 0 and i % 5 == 0) {
+      print "FizzBuzz";
+    } else if (i % 3 == 0) {
+      print "Fizz";
+    } else if (i % 5 == 0) {
+      print "Buzz";
+    } else {
+      print i;
+    }
+    i = i + 1;
+  }
+}
+
+fun makeCounter() {
+  var count = 0;
+  fun increment() {
+    count = count + 1;
+    return count;
+  }
+  return increment;
+}
+
+fun fib(n) {
+  if (n <= 1) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+fizzbuzz(15);
+
+var counter = makeCounter();
+print counter();
+print counter();
+print counter();
+
+print fib(10);
